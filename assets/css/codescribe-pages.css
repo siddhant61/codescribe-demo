@@ -65,3 +65,7 @@
 .cs-detail-page .page-header,.cs-report-page .page-header{padding:0}
 html:has(.cs-detail-page),html:has(.cs-report-page){scroll-padding-top:var(--cs-header-offset,100px)}
 @media(min-width:769px) and (max-width:1080px){html:has(.cs-detail-page),html:has(.cs-report-page){--cs-header-offset:160px}}
+
+/* Report diagrams on narrow screens: fit-to-width overview by default, opt-in enlarge for detail (pan by horizontal scroll). */
+.cs-report-page .diagram-zoom-toggle{display:none}
+@media(max-width:768px){.cs-report-page .diagram-zoom-toggle{display:inline-flex;align-items:center;min-height:36px;margin:0 0 8px;padding:6px 12px;border:1px solid var(--cs-line);border-radius:6px;background:var(--cs-surface);color:inherit;font:600 13px/1.2 ui-sans-serif,system-ui,sans-serif;cursor:pointer}.cs-report-page .workflow-diagram:not(.is-enlarged) .mermaid svg{min-width:0!important;width:100%!important;max-width:100%!important;height:auto!important}.cs-report-page .workflow-diagram:not(.is-enlarged) .mermaid::before{content:'Diagram · Fitted to width · Enlarge for detail'}.cs-report-page .workflow-diagram.is-enlarged .mermaid::before{content:'Diagram · Scroll horizontally to explore'}}

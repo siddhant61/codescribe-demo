@@ -196,6 +196,30 @@
   }
 
   // ============================================================================
+  // Diagram fit/enlarge toggle (narrow screens; the button is hidden by CSS on desktop)
+  // ============================================================================
+
+  function initDiagramZoom() {
+    document.querySelectorAll('.workflow-diagram').forEach(diagram => {
+      const chart = diagram.querySelector('.mermaid');
+      if (!chart || diagram.querySelector('.diagram-zoom-toggle')) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'diagram-zoom-toggle';
+      button.setAttribute('aria-pressed', 'false');
+      button.textContent = 'Enlarge diagram';
+      button.addEventListener('click', () => {
+        const enlarged = diagram.classList.toggle('is-enlarged');
+        button.setAttribute('aria-pressed', String(enlarged));
+        button.textContent = enlarged ? 'Fit diagram to width' : 'Enlarge diagram';
+        // Start the pan centred: Mermaid centres the graph inside a wide SVG.
+        chart.scrollLeft = enlarged ? (chart.scrollWidth - chart.clientWidth) / 2 : 0;
+      });
+      diagram.insertBefore(button, chart);
+    });
+  }
+
+  // ============================================================================
   // Initialize All Features
   // ============================================================================
 
@@ -210,6 +234,7 @@
     initResponsiveContents();
     initChecklists();
     indentSubsections();
+    initDiagramZoom();
   }
 
   // Start initialization
